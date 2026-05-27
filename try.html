@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>HSE Phokpand - Document Management System</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0f2563",
+                        secondary: "#00c47d",
+                        background: "#f0f4f9",
+                        surface: "#ffffff",
+                        muted: "#7b8ea8",
+                        border: "#e3e9f2"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        display: ["Syne", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { scroll-behavior: smooth; }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f0f4f9;
+        }
+
+        .font-display { font-family: "Syne", sans-serif; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* ── Hero grid lines ── */
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(15,37,99,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15,37,99,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* ── Animated ring ── */
+        @keyframes spin-slow { to { transform: rotate(360deg); } }
+        @keyframes spin-rev  { to { transform: rotate(-360deg); } }
+        @keyframes pulse-ring { 0%,100% { opacity:.45; transform:scale(1); } 50% { opacity:.9; transform:scale(1.03); } }
+        @keyframes float-badge { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+        @keyframes shimmer {
+            0%   { background-position: -400px 0; }
+            100% { background-position:  400px 0; }
+        }
+
+        .ring-outer {
+            animation: spin-slow 28s linear infinite;
+        }
+        .ring-inner {
+            animation: spin-rev 18s linear infinite;
+        }
+        .ring-pulse {
+            animation: pulse-ring 4s ease-in-out infinite;
+        }
+        .badge-float {
+            animation: float-badge 4s ease-in-out infinite;
+        }
+
+        /* ── Shimmer line ── */
+        .shimmer-line {
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(0,196,125,0.55) 50%,
+                transparent 100%
+            );
+            background-size: 400px 2px;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* ── Glow blobs ── */
+        .blob-blue {
+            position:absolute;
+            border-radius:50%;
+            background: radial-gradient(circle, rgba(59,130,246,0.13) 0%, transparent 70%);
+            pointer-events:none;
+        }
+        .blob-green {
+            position:absolute;
+            border-radius:50%;
+            background: radial-gradient(circle, rgba(0,196,125,0.10) 0%, transparent 70%);
+            pointer-events:none;
+        }
+
+        /* ── Glass card ── */
+        .glass-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        /* ── Nav glass ── */
+        .nav-glass {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* ── Outline text ── */
+        .text-outline {
+            -webkit-text-stroke: 2px #0f2563;
+            color: transparent;
+        }
+
+        /* ── Scan line on shield ── */
+        @keyframes scan {
+            0%   { top: 12%; opacity:0; }
+            10%  { opacity:1; }
+            90%  { opacity:1; }
+            100% { top: 82%; opacity:0; }
+        }
+        .scan-line {
+            animation: scan 3.5s ease-in-out infinite;
+        }
+
+        /* ── Card reveal ── */
+        @keyframes revealUp {
+            from { opacity:0; transform:translateY(18px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        .reveal { animation: revealUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+        .d1 { animation-delay: 0.05s; }
+        .d2 { animation-delay: 0.18s; }
+        .d3 { animation-delay: 0.30s; }
+        .d4 { animation-delay: 0.42s; }
+
+        /* ── Branch card hover ── */
+        .branch-card { transition: transform 0.3s, box-shadow 0.3s; }
+        .branch-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(15,37,99,0.10); }
+        .branch-card img { transition: transform 0.7s; }
+        .branch-card:hover img { transform: scale(1.06); }
+
+        /* ── Button ── */
+        .btn-primary {
+            background: #0f2563;
+            color: #fff;
+            border-radius: 14px;
+            font-family: "Syne", sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.01em;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            background: #172f7a;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(15,37,99,0.22);
+        }
+        .btn-outline {
+            border: 1.5px solid #d1dce9;
+            color: #4b5e7e;
+            border-radius: 14px;
+            font-family: "Syne", sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #0f2563;
+            color: #0f2563;
+        }
+
+        /* ── Tag pill ── */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- ══════════════════════════════
+     NAVBAR
+══════════════════════════════ -->
+<nav class="sticky top-0 z-50 border-b border-[#e3e9f2] nav-glass">
+    <div class="max-w-7xl mx-auto px-8 h-[72px] flex items-center justify-between">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-[13px] bg-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-white" style="font-size:20px;">shield</span>
+            </div>
+            <div>
+                <p class="font-display font-black text-[15px] text-primary leading-tight tracking-tight">HSE Phokpand</p>
+                <p class="text-[11px] text-muted leading-tight">Document Management</p>
+            </div>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex items-center gap-10 text-[13px] font-semibold">
+            <a href="#" class="text-primary">Home</a>
+            <a href="#branches" class="text-muted hover:text-primary transition">Branches</a>
+        </div>
+
+        <!-- Login -->
+        <button class="btn-primary px-6 h-10 flex items-center gap-2">
+            <span class="material-symbols-outlined" style="font-size:16px;">lock</span>
+            Login
+        </button>
+    </div>
+</nav>
+
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section class="max-w-7xl mx-auto px-6 pt-7 pb-0">
+    <div class="relative overflow-hidden rounded-[36px] bg-white border border-[#e3e9f2] hero-grid"
+         style="min-height:580px; box-shadow:0 24px 64px rgba(15,37,99,0.07);">
+
+        <!-- Glow blobs -->
+        <div class="blob-blue" style="width:560px;height:560px;top:-140px;right:-80px;"></div>
+        <div class="blob-green" style="width:380px;height:380px;bottom:-80px;left:60px;"></div>
+
+        <!-- Shimmer top border -->
+        <div class="shimmer-line absolute top-0 left-0 right-0 h-[2px]"></div>
+
+        <!-- ── Content Grid ── -->
+        <div class="relative z-10 grid md:grid-cols-2 gap-0" style="min-height:580px;">
+
+            <!-- LEFT ── Copy -->
+            <div class="flex flex-col justify-center px-10 md:px-14 py-14">
+
+                <!-- Tag -->
+                <div class="reveal d1 mb-7">
+                    <span class="tag" style="background:rgba(15,37,99,0.07);color:#0f2563;">
+                        <span class="w-[7px] h-[7px] rounded-full bg-secondary inline-block"
+                              style="animation:pulse-ring 2s ease-in-out infinite;"></span>
+                        Enterprise HSE Platform
+                    </span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="reveal d2 font-display font-black text-primary leading-[0.88] tracking-[-0.04em] mb-6"
+                    style="font-size:clamp(46px,5.5vw,72px);">
+                    One Platform.<br>
+                    <span class="text-outline">Total Safety.</span>
+                </h1>
+
+                <!-- Sub -->
+                <p class="reveal d3 text-muted leading-relaxed mb-10 max-w-sm"
+                   style="font-size:15px;">
+                    Centralized HSE documentation, compliance protocols,
+                    and safety procedures — all branches, one system.
+                </p>
+
+                <!-- Actions -->
+                <div class="reveal d4 flex items-center gap-4 flex-wrap">
+                    <button class="btn-primary h-12 px-7 flex items-center gap-2">
+                        <span class="material-symbols-outlined" style="font-size:17px;">folder_open</span>
+                        Access Documents
+                    </button>
+                    <button class="btn-outline h-12 px-6 flex items-center gap-2 bg-transparent">
+                        <span class="material-symbols-outlined" style="font-size:17px;">business</span>
+                        View Branches
+                    </button>
+                </div>
+
+                <!-- Bottom pills -->
+                <div class="reveal d4 flex items-center gap-3 mt-10 flex-wrap">
+                    <span class="tag" style="background:#f0fdf4;color:#059669;border:1px solid #bbf7d0;">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:#059669;">verified</span>
+                        ISO 45001
+                    </span>
+                    <span class="tag" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:#1d4ed8;">inventory_2</span>
+                        3 Active Branches
+                    </span>
+                    <span class="tag" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:#c2410c;">emergency</span>
+                        Zero Harm Goal
+                    </span>
+                </div>
+            </div>
+
+            <!-- RIGHT ── Visual -->
+            <div class="relative hidden md:flex items-center justify-center py-12 pr-10">
+
+                <!-- ── Shield Ring Diagram ── -->
+                <div class="relative flex items-center justify-center" style="width:340px;height:340px;">
+
+                    <!-- Outer dashed ring -->
+                    <div class="ring-outer absolute inset-0 rounded-full"
+                         style="border:1.5px dashed rgba(15,37,99,0.14);"></div>
+
+                    <!-- Outer solid ring (partial) -->
+                    <div class="absolute rounded-full"
+                         style="inset:18px;border:1px solid rgba(15,37,99,0.08);"></div>
+
+                    <!-- Mid ring -->
+                    <div class="ring-inner absolute rounded-full"
+                         style="inset:44px;border:1.5px dashed rgba(0,196,125,0.22);"></div>
+
+                    <!-- Inner glow ring -->
+                    <div class="ring-pulse absolute rounded-full"
+                         style="inset:72px;background:rgba(15,37,99,0.04);border:1px solid rgba(15,37,99,0.10);"></div>
+
+                    <!-- Center Shield -->
+                    <div class="absolute flex items-center justify-center rounded-full bg-primary"
+                         style="inset:96px;box-shadow:0 0 0 12px rgba(15,37,99,0.06), 0 20px 50px rgba(15,37,99,0.22);">
+
+                        <!-- Scan line inside -->
+                        <div class="scan-line absolute left-[15%] right-[15%] h-[1.5px] rounded-full"
+                             style="background:rgba(0,196,125,0.8);"></div>
+
+                        <span class="material-symbols-outlined text-white"
+                              style="font-size:46px;font-variation-settings:'FILL' 1,'wght' 300;">
+                            verified_user
+                        </span>
+                    </div>
+
+                    <!-- Orbit dots -->
+                    <div class="absolute w-[10px] h-[10px] rounded-full bg-secondary"
+                         style="top:30px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px rgba(0,196,125,0.6);"></div>
+                    <div class="absolute w-[7px] h-[7px] rounded-full bg-primary opacity-40"
+                         style="bottom:42px;left:30px;"></div>
+                    <div class="absolute w-[7px] h-[7px] rounded-full bg-primary opacity-30"
+                         style="bottom:48px;right:36px;"></div>
+                    <div class="absolute w-[5px] h-[5px] rounded-full bg-secondary opacity-60"
+                         style="top:90px;left:22px;"></div>
+                    <div class="absolute w-[5px] h-[5px] rounded-full bg-secondary opacity-50"
+                         style="top:80px;right:26px;"></div>
+
+                    <!-- Floating micro-cards -->
+
+                    <!-- Card: Documents -->
+                    <div class="badge-float glass-card absolute rounded-2xl px-4 py-3 flex items-center gap-3"
+                         style="left:-40px;top:60px;min-width:152px;animation-delay:0s;">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+                             style="background:rgba(15,37,99,0.08);">
+                            <span class="material-symbols-outlined text-primary" style="font-size:16px;">description</span>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-primary text-[13px] leading-tight">500+</p>
+                            <p class="text-[11px] text-muted">Documents</p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Compliant -->
+                    <div class="badge-float glass-card absolute rounded-2xl px-4 py-3 flex items-center gap-3"
+                         style="right:-44px;top:80px;min-width:148px;animation-delay:1.4s;">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+                             style="background:rgba(0,196,125,0.10);">
+                            <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">check_circle</span>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-primary text-[13px] leading-tight">94%</p>
+                            <p class="text-[11px] text-muted">Compliant</p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Incident Free -->
+                    <div class="badge-float glass-card absolute rounded-2xl px-4 py-3 flex items-center gap-3"
+                         style="left:50%;transform:translateX(-50%);bottom:-20px;min-width:156px;animation-delay:2.2s;">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+                             style="background:rgba(249,115,22,0.10);">
+                            <span class="material-symbols-outlined" style="font-size:16px;color:#f97316;">emergency</span>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-primary text-[13px] leading-tight">0 Incidents</p>
+                            <p class="text-[11px] text-muted">This Quarter</p>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /Shield Ring -->
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     BRANCHES
+══════════════════════════════ -->
+<section id="branches" class="max-w-7xl mx-auto px-8 py-24">
+
+    <!-- Heading -->
+    <div class="flex items-end justify-between mb-10">
+        <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-primary font-semibold font-display mb-2">
+                Facilities
+            </p>
+            <h2 class="font-display font-black text-[34px] tracking-tight text-primary">
+                Regional Branches
+            </h2>
+        </div>
+        <a href="/branches"
+           class="hidden md:flex items-center gap-2 text-[13px] font-semibold text-primary hover:gap-3 transition-all font-display">
+            View All
+            <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Padang -->
+        <div class="branch-card group bg-white border border-[#e3e9f2] rounded-[28px] overflow-hidden"
+             style="box-shadow:0 8px 32px rgba(15,37,99,0.05);">
+            <div class="relative h-52 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop"
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(15,37,99,0.30) 0%, transparent 55%);"></div>
+                <div class="absolute top-4 right-4">
+                    <span class="tag" style="background:rgba(0,0,0,0.35);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);">
+                        <span class="w-[6px] h-[6px] rounded-full bg-secondary inline-block" style="animation:pulse-ring 2s infinite;"></span>
+                        Active
+                    </span>
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 class="font-display font-bold text-[18px] text-primary mb-1">Padang Facility</h3>
+                <p class="text-[13px] text-muted mb-6">ISO 45001 certified operations & safety compliance.</p>
+                <button class="w-full h-11 rounded-[13px] border border-[#e3e9f2] bg-[#f7f9fc] hover:bg-primary hover:text-white hover:border-primary transition text-[13px] font-semibold font-display flex items-center justify-center gap-2 text-primary">
+                    <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+                    Access Documents
+                </button>
+            </div>
+        </div>
+
+        <!-- Lampung -->
+        <div class="branch-card group bg-white border border-[#e3e9f2] rounded-[28px] overflow-hidden"
+             style="box-shadow:0 8px 32px rgba(15,37,99,0.05);">
+            <div class="relative h-52 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop"
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(15,37,99,0.30) 0%, transparent 55%);"></div>
+                <div class="absolute top-4 right-4">
+                    <span class="tag" style="background:rgba(0,0,0,0.35);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);">
+                        <span class="w-[6px] h-[6px] rounded-full bg-secondary inline-block" style="animation:pulse-ring 2s infinite;"></span>
+                        Active
+                    </span>
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 class="font-display font-bold text-[18px] text-primary mb-1">Lampung Distribution</h3>
+                <p class="text-[13px] text-muted mb-6">Fleet management & warehouse safety protocols.</p>
+                <button class="w-full h-11 rounded-[13px] border border-[#e3e9f2] bg-[#f7f9fc] hover:bg-primary hover:text-white hover:border-primary transition text-[13px] font-semibold font-display flex items-center justify-center gap-2 text-primary">
+                    <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+                    Access Documents
+                </button>
+            </div>
+        </div>
+
+        <!-- Medan -->
+        <div class="branch-card group bg-white border border-[#e3e9f2] rounded-[28px] overflow-hidden"
+             style="box-shadow:0 8px 32px rgba(15,37,99,0.05);">
+            <div class="relative h-52 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop"
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(15,37,99,0.30) 0%, transparent 55%);"></div>
+                <div class="absolute top-4 right-4">
+                    <span class="tag" style="background:rgba(0,0,0,0.35);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);">
+                        <span class="w-[6px] h-[6px] rounded-full bg-secondary inline-block" style="animation:pulse-ring 2s infinite;"></span>
+                        Active
+                    </span>
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 class="font-display font-bold text-[18px] text-primary mb-1">Medan Headquarters</h3>
+                <p class="text-[13px] text-muted mb-6">Corporate policy & environmental compliance archive.</p>
+                <button class="w-full h-11 rounded-[13px] border border-[#e3e9f2] bg-[#f7f9fc] hover:bg-primary hover:text-white hover:border-primary transition text-[13px] font-semibold font-display flex items-center justify-center gap-2 text-primary">
+                    <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+                    Access Documents
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer class="border-t border-[#e3e9f2] bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-7 flex flex-col md:flex-row gap-5 md:gap-0 items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-[11px] bg-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-white" style="font-size:17px;">shield</span>
+            </div>
+            <div>
+                <p class="font-display font-black text-[14px] text-primary">HSE Phokpand</p>
+                <p class="text-[11px] text-muted">Enterprise Safety & Compliance</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-7 text-[13px] text-muted">
+            <a href="#" class="hover:text-primary transition">Privacy</a>
+            <a href="#" class="hover:text-primary transition">Compliance</a>
+            <a href="#" class="hover:text-primary transition">Support</a>
+        </div>
+        <p class="text-[12px] text-muted">© 2026 HSE Phokpand</p>
+    </div>
+</footer>
+
+</body>
+</html>
