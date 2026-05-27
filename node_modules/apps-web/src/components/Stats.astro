@@ -1,0 +1,21 @@
+---
+const stats = [
+  { value: '500', suffix: '+', label: 'Documents', color: '#00c47d' },
+  { value: '94', suffix: '%', label: 'Compliance Rate', color: '#00c47d' },
+  { value: '3', suffix: '', label: 'Active Branches', color: '#00c47d' },
+  { value: '0', suffix: '', label: 'Incidents This Quarter', color: '#00c47d' },
+];
+---
+
+<section class="container" id="stats">
+  <div class="stats-strip">
+    {stats.map((s) => (
+      <div class="stat-item">
+        <p class="stat-val">
+          {s.value}<span style={`color:${s.color}`}>{s.suffix}</span>
+        </p>
+        <p class="stat-label">{s.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

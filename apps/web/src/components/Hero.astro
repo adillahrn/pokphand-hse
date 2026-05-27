@@ -1,0 +1,172 @@
+---
+// Hero.astro — HSE Phokpand landing hero section
+---
+
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-card">
+
+      <!-- Glow blobs -->
+      <div class="blob blob-blue"></div>
+      <div class="blob blob-green"></div>
+
+      <!-- Shimmer top border -->
+      <div class="shimmer-line" style="position:absolute;top:0;left:0;right:0;height:2px;z-index:5;"></div>
+
+      <!-- Content Grid -->
+      <div class="hero-grid-inner">
+
+        <!-- LEFT — Copy -->
+        <div class="hero-left">
+
+          <!-- Tagline pill -->
+          <div class="hero-tagline reveal d1">
+            <span class="tag tag-blue">
+              <span class="dot-pulse" style="background:#00c47d;"></span>
+              Enterprise HSE Platform
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="hero-headline reveal d2">
+            One Platform.
+            <span class="text-outline">Total Safety.</span>
+          </h1>
+
+          <!-- Subtext -->
+          <p class="hero-sub reveal d3">
+            Centralized HSE documentation, compliance protocols, and safety
+            procedures — all branches, one system.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-actions reveal d4">
+            <a href="#documents" class="btn btn-primary">
+              <span class="material-symbols-outlined" style="font-size:17px;">folder_open</span>
+              Access Documents
+            </a>
+            <a href="#branches" class="btn btn-outline">
+              <span class="material-symbols-outlined" style="font-size:17px;">business</span>
+              View Branches
+            </a>
+          </div>
+
+          <!-- Bottom compliance pills -->
+          <div class="hero-pills reveal d5">
+            <span class="tag tag-green">
+              <span class="material-symbols-outlined" style="font-size:13px;">verified</span>
+              ISO 45001
+            </span>
+            <span class="tag tag-indigo">
+              <span class="material-symbols-outlined" style="font-size:13px;">inventory_2</span>
+              3 Branches
+            </span>
+            <span class="tag tag-orange">
+              <span class="material-symbols-outlined" style="font-size:13px;">emergency</span>
+              Zero Harm
+            </span>
+          </div>
+        </div>
+
+        <!-- RIGHT — Shield Visual (desktop only) -->
+        <div class="hero-right">
+          <div class="shield-ring-wrap">
+
+            <!-- Rings -->
+            <div class="ring ring-1 ring-outer"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3 ring-inner"></div>
+            <div class="ring ring-4 ring-pulse"></div>
+
+            <!-- Center shield -->
+            <div class="shield-center">
+              <div class="scan-line" style="position:absolute;left:15%;right:15%;height:1.5px;background:rgba(0,196,125,0.85);border-radius:4px;"></div>
+              <span class="material-symbols-outlined" style="font-size:46px;color:#fff;font-variation-settings:'FILL' 1,'wght' 300;">
+                verified_user
+              </span>
+            </div>
+
+            <!-- Orbit accent dots -->
+            <div class="orbit-dot" style="width:10px;height:10px;background:#00c47d;top:28px;left:50%;transform:translateX(-50%);box-shadow:0 0 12px rgba(0,196,125,0.7);"></div>
+            <div class="orbit-dot" style="width:7px;height:7px;background:#0f2563;opacity:0.4;bottom:40px;left:28px;"></div>
+            <div class="orbit-dot" style="width:7px;height:7px;background:#0f2563;opacity:0.3;bottom:46px;right:34px;"></div>
+            <div class="orbit-dot" style="width:5px;height:5px;background:#00c47d;opacity:0.65;top:88px;left:20px;"></div>
+            <div class="orbit-dot" style="width:5px;height:5px;background:#00c47d;opacity:0.5;top:78px;right:24px;"></div>
+
+            <!-- Floating badge — Documents -->
+            <div class="glass-card badge badge-float" style="left:-44px;top:56px;animation-delay:0s;">
+              <div class="badge-icon" style="background:rgba(15,37,99,0.08);">
+                <span class="material-symbols-outlined" style="font-size:16px;color:#0f2563;">description</span>
+              </div>
+              <div>
+                <p class="badge-val">500+</p>
+                <p class="badge-label">Documents</p>
+              </div>
+            </div>
+
+            <!-- Floating badge — Compliant -->
+            <div class="glass-card badge badge-float" style="right:-48px;top:80px;animation-delay:1.4s;">
+              <div class="badge-icon" style="background:rgba(0,196,125,0.10);">
+                <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">check_circle</span>
+              </div>
+              <div>
+                <p class="badge-val">94%</p>
+                <p class="badge-label">Compliant</p>
+              </div>
+            </div>
+
+            <!-- Floating badge — Incident Free -->
+            <div class="glass-card badge badge-float" style="left:50%;transform:translateX(-50%);bottom:-22px;animation-delay:2.2s;">
+              <div class="badge-icon" style="background:rgba(249,115,22,0.10);">
+                <span class="material-symbols-outlined" style="font-size:16px;color:#f97316;">emergency</span>
+              </div>
+              <div>
+                <p class="badge-val">0 Incidents</p>
+                <p class="badge-label">This Quarter</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- /Hero Right -->
+
+      </div>
+      <!-- /Grid -->
+
+    </div>
+    <!-- /Hero Card -->
+  </div>
+
+  <!-- Mobile mini stats (shown only on mobile instead of shield) -->
+  <div class="container">
+    <div class="hero-mobile-visual">
+      <div class="mini-stat">
+        <div class="mini-stat-icon" style="background:rgba(15,37,99,0.08);">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#0f2563;">description</span>
+        </div>
+        <div>
+          <p class="mini-stat-val">500+</p>
+          <p class="mini-stat-lbl">Documents</p>
+        </div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-icon" style="background:rgba(0,196,125,0.10);">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">check_circle</span>
+        </div>
+        <div>
+          <p class="mini-stat-val">94%</p>
+          <p class="mini-stat-lbl">Compliant</p>
+        </div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-icon" style="background:rgba(249,115,22,0.10);">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#f97316;">emergency</span>
+        </div>
+        <div>
+          <p class="mini-stat-val">0 Inc.</p>
+          <p class="mini-stat-lbl">This Quarter</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

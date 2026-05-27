@@ -1,0 +1,111 @@
+---
+const branches = [
+  {
+    id: 'padang',
+    name: 'Padang Facility',
+    desc: 'ISO 45001 certified operations & full safety compliance documentation.',
+    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop',
+    imgAlt: 'Padang industrial facility',
+    tags: ['ISO 45001', 'Operations'],
+  },
+  {
+    id: 'lampung',
+    name: 'Lampung Distribution',
+    desc: 'Fleet management, warehouse protocols & logistics safety standards.',
+    img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop',
+    imgAlt: 'Lampung distribution center',
+    tags: ['Logistics', 'Warehouse'],
+  },
+  {
+    id: 'medan',
+    name: 'Medan Headquarters',
+    desc: 'Corporate policy, environmental compliance & central HSE archive.',
+    img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop',
+    imgAlt: 'Medan corporate headquarters',
+    tags: ['Policy', 'Archive'],
+  },
+];
+---
+
+<section id="branches" class="branches-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Facilities</p>
+        <h2 class="section-title">Regional Branches</h2>
+      </div>
+      <a href="/branches" class="view-all">
+        View All
+        <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div class="branches-grid">
+      {branches.map((branch) => (
+        <article class="branch-card" id={`branch-${branch.id}`}>
+
+          <!-- Image -->
+          <div class="branch-img-wrap">
+            <img
+              src={branch.img}
+              alt={branch.imgAlt}
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
+            <div class="branch-img-overlay"></div>
+
+            <!-- Active badge -->
+            <div class="branch-status">
+              <span class="tag tag-glass">
+                <span class="dot-pulse" style="background:#00c47d;width:6px;height:6px;"></span>
+                Active
+              </span>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="branch-body">
+            <!-- Mini tags -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.75rem;">
+              {branch.tags.map((t) => (
+                <span style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7b8ea8;background:#f0f4f9;border-radius:6px;padding:3px 8px;">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <h3 class="branch-name">{branch.name}</h3>
+            <p class="branch-desc">{branch.desc}</p>
+
+            <a href={`/branches/${branch.id}`} class="branch-btn" id={`access-${branch.id}`}>
+              <span class="material-symbols-outlined" style="font-size:16px;">folder_open</span>
+              Access Documents
+              <span class="material-symbols-outlined" style="font-size:14px;margin-left:auto;opacity:0.5;">arrow_forward</span>
+            </a>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+    <!-- Mobile view-all link -->
+    <div style="display:flex;justify-content:center;margin-top:2rem;">
+      <a href="/branches" class="view-all" style="display:flex;" id="mobile-view-all">
+        View All Branches
+        <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    #mobile-view-all { display: none !important; }
+  }
+</style>

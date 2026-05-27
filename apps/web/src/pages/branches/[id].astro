@@ -1,0 +1,271 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import DocCategories from '../../components/DocCategories.astro';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { id: 'padang' },
+      props: {
+        name: 'Padang Facility',
+        location: 'Sumatera Barat',
+        tags: ['ISO 45001', 'Operations'],
+        img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop',
+        desc: 'ISO 45001 certified operations & full safety compliance documentation for the Padang facility.',
+      },
+    },
+    {
+      params: { id: 'lampung' },
+      props: {
+        name: 'Lampung Distribution',
+        location: 'Lampung',
+        tags: ['Logistics', 'Warehouse'],
+        img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1600&auto=format&fit=crop',
+        desc: 'Fleet management, warehouse protocols & logistics safety standards for the Lampung distribution centre.',
+      },
+    },
+    {
+      params: { id: 'medan' },
+      props: {
+        name: 'Medan Headquarters',
+        location: 'Sumatera Utara',
+        tags: ['Policy', 'Archive'],
+        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop',
+        desc: 'Corporate policy, environmental compliance & central HSE archive for Medan HQ.',
+      },
+    },
+  ];
+}
+
+const { id } = Astro.params;
+const { name, location, tags, img, desc } = Astro.props;
+---
+
+<Layout
+  title={`${name} — HSE Phokpand`}
+  description={desc}
+>
+  <Navbar />
+
+  <main>
+    <!-- ── Branch Hero Banner ── -->
+    <section class="branch-hero">
+      <!-- Background image -->
+      <div class="branch-hero-bg">
+        <img src={img} alt={name} />
+        <div class="branch-hero-overlay"></div>
+      </div>
+
+      <div class="container branch-hero-inner">
+
+        <!-- Breadcrumb -->
+        <nav class="branch-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="material-symbols-outlined" style="font-size:14px;opacity:0.6;">chevron_right</span>
+          <a href="/#branches">Branches</a>
+          <span class="material-symbols-outlined" style="font-size:14px;opacity:0.6;">chevron_right</span>
+          <span>{name}</span>
+        </nav>
+
+        <!-- Branch identity -->
+        <div class="branch-hero-content">
+          <!-- Pokphand logo badge -->
+          <div class="branch-logo-badge">
+            <img src="/logo-pokphand.png" alt="Pokphand logo" class="branch-pokphand-logo" />
+          </div>
+
+          <div>
+            <!-- Tags -->
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;">
+              <span class="tag tag-glass">
+                <span class="dot-pulse" style="background:#00c47d;width:6px;height:6px;"></span>
+                Active Branch
+              </span>
+              {tags.map((t: string) => (
+                <span class="tag" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(8px);">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <h1 class="branch-hero-title">{name}</h1>
+            <p class="branch-hero-loc">
+              <span class="material-symbols-outlined" style="font-size:16px;vertical-align:middle;">location_on</span>
+              {location}
+            </p>
+            <p class="branch-hero-desc">{desc}</p>
+          </div>
+        </div>
+
+        <!-- Quick stats row -->
+        <div class="branch-stats-row">
+          <div class="branch-stat-pill">
+            <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">description</span>
+            <span>3 Document Categories</span>
+          </div>
+          <div class="branch-stat-pill">
+            <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">verified</span>
+            <span>ISO 45001 Certified</span>
+          </div>
+          <div class="branch-stat-pill">
+            <span class="material-symbols-outlined" style="font-size:16px;color:#00c47d;">update</span>
+            <span>Updated 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Document Categories ── -->
+    <DocCategories branchName={name} branchId={id!} />
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+/* ── Branch Hero ── */
+.branch-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.branch-hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.branch-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.branch-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 60, 0.92) 0%,
+    rgba(15, 37, 99, 0.70) 50%,
+    rgba(15, 37, 99, 0.35) 100%
+  );
+}
+
+.branch-hero-inner {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 2.5rem;
+  padding-top: 2rem;
+}
+
+/* Breadcrumb */
+.branch-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+}
+
+.branch-breadcrumb a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.branch-breadcrumb a:hover { color: #fff; }
+
+.branch-breadcrumb span:last-child { color: rgba(255,255,255,0.9); }
+
+/* Hero content */
+.branch-hero-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.branch-logo-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.branch-pokphand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.branch-hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 48px);
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 0.4rem;
+}
+
+.branch-hero-loc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.branch-hero-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+  max-width: 36rem;
+  font-weight: 400;
+}
+
+/* Stats pills row */
+.branch-stats-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.branch-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+</style>

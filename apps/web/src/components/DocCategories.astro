@@ -1,0 +1,283 @@
+---
+export interface Props {
+  branchName: string;
+  branchId: string;
+}
+
+const { branchName, branchId } = Astro.props;
+
+const categories = [
+  {
+    id: 'sertifikasi',
+    icon: 'verified',
+    title: 'Sertifikasi Kompetensi',
+    desc: 'Access and manage employee competency certifications and training records.',
+    color: '#0f2563',
+    colorBg: 'rgba(15,37,99,0.08)',
+    href: '#',
+  },
+  {
+    id: 'equipment',
+    icon: 'precision_manufacturing',
+    title: 'Izin Equipment',
+    desc: 'Review heavy machinery permits, maintenance logs, and operational licenses.',
+    color: '#0f2563',
+    colorBg: 'rgba(15,37,99,0.08)',
+    href: '#',
+  },
+  {
+    id: 'perusahaan',
+    icon: 'corporate_fare',
+    title: 'Izin Perusahaan',
+    desc: 'Access central corporate permits, environmental clearances, and legal compliance docs.',
+    color: '#0f2563',
+    colorBg: 'rgba(15,37,99,0.08)',
+    href: '#',
+  },
+];
+---
+
+<section class="doc-categories-section">
+  <div class="container">
+
+    <!-- Section header -->
+    <div class="doc-header">
+      <div>
+        <p class="section-eyebrow">Document Access</p>
+        <h2 class="section-title">{branchName}</h2>
+        <p class="doc-header-sub">Select a category below to open the corresponding HSE document spreadsheet.</p>
+      </div>
+
+      <!-- Back link -->
+      <a href="/#branches" class="doc-back-link">
+        <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+        All Branches
+      </a>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="doc-grid">
+      {categories.map((cat) => (
+        <article class="doc-card" id={`doc-${branchId}-${cat.id}`}>
+
+          <!-- Decorative ghost icon -->
+          <div class="doc-card-ghost" aria-hidden="true">
+            <span class="material-symbols-outlined" style={`font-size:120px;color:${cat.color};`}>
+              {cat.icon}
+            </span>
+          </div>
+
+          <!-- Icon -->
+          <div class="doc-card-icon-wrap">
+            <div class="doc-card-icon" style={`background:${cat.colorBg};color:${cat.color};`}>
+              <span class="material-symbols-outlined" style="font-size:22px;">{cat.icon}</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="doc-card-body">
+            <h3 class="doc-card-title">{cat.title}</h3>
+            <p class="doc-card-desc">{cat.desc}</p>
+          </div>
+
+          <!-- Button -->
+          <a
+            href={cat.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="doc-card-btn"
+            aria-label={`Open ${cat.title} spreadsheet`}
+          >
+            Open Spreadsheet
+            <span class="material-symbols-outlined" style="font-size:17px;">open_in_new</span>
+          </a>
+
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ── Section ── */
+.doc-categories-section {
+  padding: 3.5rem 0 6rem;
+}
+
+/* ── Header ── */
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.doc-header-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  max-width: 32rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.doc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 8px 16px;
+  background: var(--surface);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.doc-back-link:hover {
+  border-color: var(--primary);
+  background: rgba(15,37,99,0.04);
+  transform: translateY(-1px);
+}
+
+/* ── Grid ── */
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .doc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .doc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Card ── */
+.doc-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.3s,
+              border-color 0.3s;
+}
+
+.doc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px rgba(15,37,99,0.11);
+  border-color: rgba(15,37,99,0.18);
+}
+
+/* Ghost icon */
+.doc-card-ghost {
+  position: absolute;
+  right: -16px;
+  top: -16px;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.doc-card:hover .doc-card-ghost {
+  opacity: 0.08;
+}
+
+/* Icon */
+.doc-card-icon-wrap {
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.doc-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.doc-card:hover .doc-card-icon {
+  background: var(--primary) !important;
+  color: #fff !important;
+  transform: scale(1.08);
+}
+
+.doc-card:hover .doc-card-icon span {
+  color: #fff !important;
+}
+
+/* Body */
+.doc-card-body {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.5rem;
+}
+
+.doc-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.doc-card-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Spreadsheet button */
+.doc-card-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 13px;
+  border: 1.5px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.2s;
+}
+
+.doc-card-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15,37,99,0.2);
+}
+</style>
